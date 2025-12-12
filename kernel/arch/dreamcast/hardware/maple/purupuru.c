@@ -14,6 +14,11 @@
 /* Be warned, not all purus are created equal, in fact, most of
    them act different for just about everything you feed to them. */
 
+static void purupuru_rumble_callback(maple_state_t *st, maple_frame_t *frame) {
+    (void)st;
+    maple_frame_unlock(frame);
+}
+
 int purupuru_rumble_raw(maple_device_t *dev, uint32_t effect) {
     uint32_t *send_buf;
 
@@ -32,7 +37,7 @@ int purupuru_rumble_raw(maple_device_t *dev, uint32_t effect) {
     dev->frame.dst_port = dev->port;
     dev->frame.dst_unit = dev->unit;
     dev->frame.length = 2;
-    dev->frame.callback = NULL;
+    dev->frame.callback = purupuru_rumble_callback;
     dev->frame.send_buf = send_buf;
     maple_queue_frame(&dev->frame);
 
